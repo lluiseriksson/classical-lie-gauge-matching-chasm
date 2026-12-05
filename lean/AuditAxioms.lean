@@ -30,6 +30,8 @@ open ClassicalLieGaugeMatching
 #print axioms su_never_real_rooted
 #print axioms su_one_third_asymptotic_pinch
 #print axioms su_real_root_landmarks
-#print axioms su_interval_exclusion_threshold
+#print axioms su_odd_floor_decomposition
 #print axioms k4_exact_cycle_excess
+#print axioms k4_o2_neg_parity_split
+#print axioms c4_o2_neg_strictly_positive
 #print axioms k4_su2_and_so2_strictly_positive_sos

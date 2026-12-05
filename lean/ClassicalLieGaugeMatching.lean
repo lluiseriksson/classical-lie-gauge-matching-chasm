@@ -442,20 +442,21 @@ theorem su_real_root_landmarks :
     suRealRootCount 18 = 4 ∧ suRealRootCount 20 = 8 ∧ suRealRootCount 24 = 8 := by
   decide
 
-/-- Analytical slope exclusion inequality used in Theorem 3.1(b) for N = d + 1 >= 4:
-    (2 / N) - (1 / 2) <= 0 <=> 4 <= N, guaranteeing cos(u + pi/6) - (1 - 2u/N)
-    <= (sqrt(3)/2 - 1) + (2/N - 1/2)*u < 0 for all u >= 0 and all d >= 3! -/
-theorem su_interval_exclusion_threshold (N : Nat) (hN : N ≥ 4) :
-    4 ≤ N ∧ 2 * 2 ≤ N := by
+/-- Exact odd-d left+right floor decomposition identity used in Theorem 3.1(b):
+    for every odd d >= 3,
+      1 + 2 * floor((d - 2) / 12) + 2 * floor((d + 4) / 12) = 2 * floor((d - 3) / 6) + 1. -/
+theorem su_odd_floor_decomposition (d : Nat) (hd : d ≥ 3) (hodd : d % 2 = 1) :
+    1 + 2 * ((d - 2) / 12) + 2 * ((d + 4) / 12) = 2 * ((d - 3) / 6) + 1 := by
   omega
 
 -- ============================================================================
--- SECTION 6: Exact Non-Unicyclic K_4 Difference Identities (Theorem 5.1)
+-- SECTION 6: Exact Non-Unicyclic K_4 & Even-Cycle O(2)^- Identities (Thm 5.1)
 -- ============================================================================
 
 def pK4O2 (x : Int) : Int := x ^ 8 - 12 * x ^ 6 + 42 * x ^ 4 - 40 * x ^ 2 + 6
 def pK4SU2 (x : Int) : Int := x ^ 8 - 12 * x ^ 6 + 42 * x ^ 4 - 32 * x ^ 2 + 12
 def pK4SO2 (x : Int) : Int := x ^ 8 - 12 * x ^ 6 + 42 * x ^ 4 - 28 * x ^ 2 + 15
+def pK4O2Neg (x : Int) : Int := x ^ 8 - 12 * x ^ 6 + 42 * x ^ 4 - 52 * x ^ 2 + 15
 
 /-- Exact cycle-excess polynomials on unweighted K_4:
     P_{K_4, O(2)}(x) = mu_{K_4}(x)^2 - (4 x^2 + 3),
@@ -467,6 +468,25 @@ theorem k4_exact_cycle_excess (x : Int) :
     pK4SO2 x - pK4O2 x = 3 * (4 * x ^ 2 + 3) := by
   unfold pK4O2 pK4SU2 pK4SO2
   refine ⟨by grind, by grind, by grind⟩
+
+/-- Exact parity-split cycle-excess identity for O(2)^- on unweighted K_4:
+    4 odd triangles contribute -4*(4x^2) and 3 even 4-cycles contribute +2*(3). -/
+theorem k4_o2_neg_parity_split (x : Int) :
+    pK4O2Neg x = (x ^ 4 - 6 * x ^ 2 + 3) ^ 2 - 4 * (4 * x ^ 2) + 2 * 3 := by
+  unfold pK4O2Neg
+  grind
+
+/-- Exact sum-of-squares positivity certificate for O(2)^- on the even cycle C_4:
+    P_{C_4, O(2)^-}(x) = Q_{SO(2)}(2 T_4(x/2)) = (x^4 - 4x^2 + 2)^2 + 2 >= 2 for all x. -/
+theorem c4_o2_neg_strictly_positive (x : Int) :
+    x ^ 8 - 8 * x ^ 6 + 20 * x ^ 4 - 16 * x ^ 2 + 6 = (x ^ 4 - 4 * x ^ 2 + 2) ^ 2 + 2 ∧
+    (x ^ 4 - 4 * x ^ 2 + 2) ^ 2 + 2 ≥ 2 := by
+  have h1 : x ^ 8 - 8 * x ^ 6 + 20 * x ^ 4 - 16 * x ^ 2 + 6 =
+      (x ^ 4 - 4 * x ^ 2 + 2) ^ 2 + 2 := by grind
+  have hs : (x ^ 4 - 4 * x ^ 2 + 2) ^ 2 ≥ 0 := by
+    have : (x ^ 4 - 4 * x ^ 2 + 2) ^ 2 = (x ^ 4 - 4 * x ^ 2 + 2) * (x ^ 4 - 4 * x ^ 2 + 2) := by grind
+    rw [this]; exact int_sq_nonneg _
+  exact ⟨h1, by omega⟩
 
 /-- Sum-of-squares certificate proving P_{K_4, SU(2)}(x) >= 3 and P_{K_4, SO(2)}(x) >= 6
     for ALL x : Int (and identically over R since every term is a square in x^2):

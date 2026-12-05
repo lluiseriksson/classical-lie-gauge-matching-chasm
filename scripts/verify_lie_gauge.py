@@ -292,7 +292,10 @@ def verify_unweighted_K4_exact_polynomials() -> Dict[str, sp.Expr]:
     poly_so2 = sp.Poly(sp.expand(prod_so2 * (z1**4 * z2**4 * z3**4)), z1, z2, z3)
     P_SO2 = sp.expand(poly_so2.coeff_monomial((4, 4, 4)))
 
-    # 2. Exact P_{K_4, SU(2)}(x) via Hurwitz 2T (24 elements, 5 conjugacy orbits) in ZZ_I
+    # 2. Exact P_{K_4, SU(2)}(x) via Hurwitz 2T (24 elements; 7 finite-group conjugacy
+    #    classes merge into 5 ambient SU(2)-conjugacy/trace orbits 1+1+6+8+8, valid because
+    #    the inner degree-5 quadrature over (W2,W3) equals the continuous SU(2)^2 Haar integral
+    #    which is invariant under ambient SU(2)-conjugation of W1) in ZZ_I
     I = sp.I
     H24 = []
     for s in (1, -1):
@@ -358,7 +361,9 @@ def verify_unweighted_K4_exact_polynomials() -> Dict[str, sp.Expr]:
     P_SU2 = sp.expand(x**8 + sp.interpolate(pts_su2, u_s).subs(u_s, x**2))
     assert P_SU2.subs(x, 4) == vals_su2[4]
 
-    # 3. Exact P_{K_4, O(2)}(x) via D_6 (12 elements, 5 conjugacy orbits)
+    # 3. Exact P_{K_4, O(2)}(x) via D_6 (12 elements; 6 finite-group conjugacy classes
+    #    merge into 5 ambient O(2)-conjugacy orbits 1+1+2+2+6, valid because the inner
+    #    degree-5 quadrature over (W2,W3) equals the continuous O(2)^2 Haar integral)
     s3 = sp.sqrt(3)
     angles_6 = [
         (sp.Integer(1), sp.Integer(0)),
@@ -400,17 +405,47 @@ def verify_unweighted_K4_exact_polynomials() -> Dict[str, sp.Expr]:
     P_O2 = sp.expand(x**8 + sp.interpolate(pts_o2, u_s).subs(u_s, x**2))
     assert P_O2.subs(x, 4) == vals_o2[4]
 
+    # 4. Exact P_{K_4, O(2)^-}(x) via the 6 reflections in D_6 (exact degree-5 Haar quadrature
+    #    on O(2)^-; spanning-star gauge preserves det = (-1)^3 = -1 on all 3 triangle edges)
+    R6_mats = [sp.Matrix([[c, s], [s, -c]]) for c, s in angles_6]
+    vals_oneg: Dict[int, sp.Expr] = {}
+    for xv in (0, 1, 2, 3, 4):
+        tot_n = sp.Integer(0)
+        for W1 in R6_mats:
+            for W2 in R6_mats:
+                for W3 in R6_mats:
+                    H = sp.BlockMatrix(
+                        [
+                            [xv * I2, -I2, -I2, -I2],
+                            [-I2, xv * I2, -W1, -W2],
+                            [-I2, -W1.T, xv * I2, -W3],
+                            [-I2, -W2.T, -W3.T, xv * I2],
+                        ]
+                    ).as_explicit()
+                    tot_n += H.det()
+        vals_oneg[xv] = sp.simplify(tot_n / (6**3))
+    pts_oneg = [(sp.Integer(xv**2), vals_oneg[xv] - sp.Integer(xv**8)) for xv in (0, 1, 2, 3)]
+    P_O2Neg = sp.expand(x**8 + sp.interpolate(pts_oneg, u_s).subs(u_s, x**2))
+    assert P_O2Neg.subs(x, 4) == vals_oneg[4]
+
     mu_K4 = x**4 - 6 * x**2 + 3
     cyc_excess = 4 * x**2 + 3
     assert P_O2 == sp.expand(mu_K4**2 - cyc_excess)
     assert P_SU2 == sp.expand(mu_K4**2 + cyc_excess)
     assert P_SO2 == sp.expand(mu_K4**2 + 2 * cyc_excess)
+    assert P_O2Neg == sp.expand(mu_K4**2 - 4 * (4 * x**2) + 2 * 3)
 
     assert exact_real_root_count(P_O2, x) == 8
     assert exact_real_root_count(P_SU2, x) == 0
     assert exact_real_root_count(P_SO2, x) == 0
+    assert exact_real_root_count(P_O2Neg, x) == 4
 
-    return {"P_O2": P_O2, "P_SU2": P_SU2, "P_SO2": P_SO2}
+    # 5. Exact even-cycle C_4 counterexample for i.i.d. O(2)^- (det(W) = (-1)^4 = +1 -> SO(2))
+    P_C4_O2Neg = sp.expand((2 * sp.chebyshevt(4, x / 2)) ** 2 + 2)
+    assert P_C4_O2Neg == sp.expand((x**4 - 4 * x**2 + 2) ** 2 + 2)
+    assert exact_real_root_count(P_C4_O2Neg, x) == 0
+
+    return {"P_O2": P_O2, "P_SU2": P_SU2, "P_SO2": P_SO2, "P_O2Neg": P_O2Neg, "P_C4_O2Neg": P_C4_O2Neg}
 
 
 def run_all_verifications() -> None:
