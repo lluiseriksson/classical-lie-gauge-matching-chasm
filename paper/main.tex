@@ -1,0 +1,562 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\OO}{\mathrm{O}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\USp}{\mathrm{USp}}
+
+\title{\textbf{The Four-Chebyshev Sum-of-Squares Collapse of Haar Gauge Matching Polynomials Across Classical Compact Lie Groups}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 5, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+By the Hall--Puder--Sawin theorem (2018), the expected characteristic polynomial $P_{G,\Gamma}(x)=\E_{U\sim\mathrm{Haar}(\Gamma)^E}[\det(xI_{d|V|}-H_G(U))]$ of a random $d$-dimensional gauge connection over the full unitary or orthogonal group $\Gamma\in\{\U(d),\OO(d)\}$ coincides with the universally real-rooted $d$-matching polynomial. We show that this real-rootedness phenomenon is strictly fragile to unimodular, orientation, and symplectic restrictions, and we completely classify $P_{G,\Gamma}(x)$ across all classical compact Lie groups and their disconnected cosets $\Gamma\in\{\U(d),\SU_\theta(d),\OO(d),\SO(d),\OO(d)^-,\USp(2m)\}$.
+
+First, on every cycle $C_\ell$ ($\ell\ge 3$), $P_{C_\ell,\Gamma}(x)=Q_\Gamma(2T_\ell(x/2))$, where the single-holonomy polynomial $Q_\Gamma(y)=\E_{W\sim\mathrm{Haar}(\Gamma)}[\det(yI_d-(W+W^*))]$ admits an exact Weyl--Andr\'eief--Cauchy--Binet sum-of-squares factorization uniting all four classical Chebyshev families $(T_r,U_r,V_r,W_r)$:
+\begin{align*}
+Q_{\USp(2m)}(y) &= \sum_{r=0}^m U_r(y/2)^2, &
+Q_{\SO(2m)}(y) &= 2+4\sum_{r=1}^m T_r(y/2)^2, \\
+Q_{\OO(2m)^-}(y) &= (y^2-4)\sum_{r=0}^{m-1} U_r(y/2)^2, &
+Q_{\SO(2m+1)}(y) &= (y-2)\sum_{r=0}^m W_r(y/2)^2,
+\end{align*}
+and $Q_{\OO(2m+1)^-}(y)=(y+2)\sum_{r=0}^m V_r(y/2)^2$,
+while for the $\theta$-vacuum coset $\SU_\theta(d)=\{W\in\U(d):\det W=e^{i\theta}\}$, a five-line Fourier--Andr\'eief proof yields $Q_{\SU_\theta(d)}(y)=U_d(y/2)+2(-1)^d\cos\theta$. Consequently, $Q_{\USp(2m)}(y)\ge 1$ and $Q_{\SO(2m)}(y)\ge 2$ have \emph{zero} real roots for all $m\ge 1$, while $Q_{\SO(2m+1)}$, $Q_{\OO(2m+1)^-}$, and $Q_{\OO(2m)^-}$ retain only deterministic roots at $\pm 2$; yet averaging $\SO(d)$ and $\OO(d)^-$ cancels $\pm(-1)^d(d+1)$ identically and resurrects all $d$ real roots of $Q_{\OO(d)}(y)=U_d(y/2)$.
+
+Second, for $\SU(d)$ ($d\ge 2$), we prove an exact mod-$12$ real-root law: every real root of $Q_{\SU(d)}$ is simple in $(-2,2)$ and the exact count is $N_{\R}(Q_{\SU(d)})=2\lfloor(d-3)/6\rfloor+1$ for odd $d$ and $4\lfloor(d+4)/12\rfloor$ for even $d$, proving a sharp asymptotic real-root fraction of $1/3$ ($d-6\le 3N_{\R}(Q_{\SU(d)})\le d+4$). Third, we determine exact phase boundaries for orientation-biased mixtures $\OO(d)^{(\gamma)}$ ($\gamma=\E[\det W]$) and $\SU_\theta(d)$, establishing exact rational thresholds $|\gamma|\le \frac{1}{d+1}$ and $|\cos\theta|\le \frac{1}{2}$ that are attained at $y=0$ for every even $d$. Finally, we prove a universal forest versus non-forest dichotomy for all non-reflected classical groups, and certify on the unweighted non-unicyclic complete graph $K_4$ via exact degree-$5$ Haar quadratures (Hurwitz $2T\subset\SU(2)$ and dihedral $D_6\subset\OO(2)$) that $P_{K_4,\Gamma}(x)=\mu_{K_4}(x)^2+\kappa(\Gamma)(4x^2+3)$ with $\kappa(\OO(2))=-1$ ($8/8$ real roots), $\kappa(\SU(2))=+1$ ($\ge 3$, $0/8$ real roots), and $\kappa(\SO(2))=+2$ ($\ge 6$, $0/8$ real roots). All algebraic identities, positivity bounds, mod-$12$ pinching inequalities, and $K_4$ sum-of-squares certificates are formally verified in standalone Lean~4.36.0 ($26$ theorems, zero \texttt{sorry}) alongside an AST-audited zero-float symbolic verification suite.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The matching polynomial $\mu_G(x)$ of a finite graph $G=(V,E)$, proved real-rooted by Heilmann and Lieb~\cite{HeilmannLieb1972}, admits a celebrated probabilistic realization due to Godsil and Gutman~\cite{GodsilGutman1981}: averaging the characteristic polynomial $\det(xI-A_\sigma)$ over uniform random edge signings $\sigma\in\{\pm 1\}^E=\OO(1)^E$ recovers $\mu_G(x)$ identically. In a landmark extension motivated by Ramanujan lifts and the interlacing-polynomials method of Marcus, Spielman, and Srivastava~\cite{MSS2015a,MSS2015b}, Hall, Puder, and Sawin~\cite{HallPuderSawin2018} replaced $\OO(1)$ by higher-dimensional compact matrix groups $\Gamma\subset\U(d)$ and studied the \emph{Haar gauge matching polynomial}
+\begin{equation}\label{eq:def-pg}
+P_{G,\Gamma}(x) := \E_{U\sim\mathrm{Haar}(\Gamma)^E}\!\left[\det\!\left(x I_{d|V|} - H_G(U)\right)\right],
+\end{equation}
+where $H_G(U)$ is the Hermitian block-adjacency matrix assigning $w_e U_e$ and $w_e U_e^*$ to the two orientations of each edge $e\in E$ (with positive edge weights $w_e>0$; default $w_e=1$). Hall, Puder, and Sawin~\cite{HallPuderSawin2018} proved that whenever $\Gamma$ is one of the full reflected classical groups $\U(d)$ or $\OO(d)$ (or the permutation group $S_d$ acting on its $(d-1)$-dimensional standard representation), $P_{G,\Gamma}(x)$ is real-rooted for every weighted graph $G$ and every $d\ge 1$.
+
+A natural structural question immediately arises at the interface of algebraic combinatorics, random matrix theory, and lattice gauge theory: \emph{Does universal real-rootedness survive when the gauge group is restricted to the remaining classical compact Lie groups---namely $\SU(d)$, $\SO(d)$, $\USp(2m)$, or the disconnected cosets $\OO(d)^-$ and $\SU_\theta(d)$?} These groups are precisely the non-abelian gauge groups of theoretical physics and the four infinite Cartan--Killing families $A_{d-1}$, $B_m$, $C_m$, and $D_m$~\cite{Weyl1939}.
+
+In this work we show that universal real-rootedness collapses completely outside the reflected groups $\{\U(d),\OO(d)\}$, and that the failure is not an unstructured numerical artifact but is governed by an exact, rigid algebraic mechanism: a \emph{Four-Chebyshev Sum-of-Squares Collapse}. Specifically:
+\begin{enumerate}
+\item \textbf{All four Chebyshev kinds emerge from Weyl--Andr\'eief--Cauchy--Binet duality (Theorem~\ref{thm:four-cheb}):} On any cycle $C_\ell$ ($\ell\ge 3$), gauge invariance reduces $P_{C_\ell,\Gamma}(x)$ to $Q_\Gamma(2T_\ell(x/2))$, where $Q_\Gamma(y)=\E_{W\sim\mathrm{Haar}(\Gamma)}[\det(yI_d-(W+W^*))]$. Applying Weyl's integration formula~\cite{Weyl1939}, Andr\'eief's identity~\cite{Andreief1883}, and the Cauchy--Binet theorem to the orthonormal Chebyshev bases~\cite{MasonHandscomb2002} expresses $Q_{\USp(2m)}$, $Q_{\SO(2m)}$, $Q_{\OO(2m)^-}$, $Q_{\SO(2m+1)}$, and $Q_{\OO(2m+1)^-}$ as exact sums of squares of the four classical Chebyshev polynomial families $U_r, T_r, W_r, V_r$, yielding the explicit shifts $U_d(y/2)\pm (d+1)$ (or divided by $y^2-4$ for $\USp(2m)$). In stark contrast, a five-line Fourier expansion over $Z(\U(d))\cong S^1$ gives $Q_{\SU_\theta(d)}(y)=U_d(y/2)+2(-1)^d\cos\theta$.
+\item \textbf{Three-tier real-root trichotomy and exact $\SU(d)$ mod-$12$ law (Theorem~\ref{thm:real-roots}):} While $\U(d)$ and $\OO(d)$ preserve $100\%$ real roots, the types $B_m,C_m,D_m$ collapse to $0\%$ asymptotically (strictly $0$ real roots for $\USp(2m)$ and $\SO(2m)$, strictly $1$ at $\pm 2$ for $\SO(2m+1)$ and $\OO(2m+1)^-$, and strictly $2$ at $\pm 2$ for $\OO(2m)^-$). Between these extremes lies a crisp intermediate regime: $\SU(d)$ retains an asymptotic fraction of \emph{exactly $1/3$} of its roots on $\R$, governed for every $d\ge 2$ by the exact mod-$12$ formula~\eqref{eq:su-mod12} and sharp pinching bounds $d-6\le 3N_{\R}(Q_{\SU(d)})\le d+4$. Moreover, averaging the two cosets $\SO(d)$ and $\OO(d)^-$ cancels the constant shifts $\pm(-1)^d(d+1)$ identically, resurrecting all $d$ real roots of $Q_{\OO(d)}(y)=U_d(y/2)$.
+\item \textbf{Exact critical phase transitions (Theorem~\ref{thm:phase}):} Interpolating continuously between $\SO(d)$ and $\OO(d)^-$ via the orientation-biased mixture $\OO(d)^{(\gamma)}$ ($\gamma=\E[\det W]\in[-1,1]$), or varying the $\theta$-vacuum angle in $\SU_\theta(d)$, yields exact real-rootedness windows. Using a two-line exact formula for all critical values of $U_d(\cos\theta)$, we prove that $|\gamma|\le \frac{1}{d+1}$ and $|\cos\theta|\le \frac{1}{2}$ always suffice, and are sharp at $y=0$ for every even $d$.
+\item \textbf{Universal forest vs.\ non-forest dichotomy and exact unweighted $K_4$ collapse (Theorem~\ref{thm:dichotomy}):} Every forest yields $P_{G,\Gamma}(x)=\mu_G(x)^d$ (universally real-rooted), whereas every graph containing a cycle fails universal real-rootedness under every non-reflected classical group via edge-weight degeneration and Hurwitz's theorem. Going beyond unicyclic graphs, we certify on unweighted $K_4$ using exact finite degree-$5$ Haar quadratures~\cite{DelsarteGoethalsSeidel1977} (the $24$ Hurwitz units $2T\subset\SU(2)$ and dihedral $D_6\subset\OO(2)$) that
+\[
+P_{K_4,\Gamma}(x) = \mu_{K_4}(x)^2 + \kappa(\Gamma)\,(4x^2+3), \qquad \mu_{K_4}(x)=x^4-6x^2+3,
+\]
+with $\kappa(\OO(2))=-1$ ($8$ real roots), $\kappa(\SU(2))=+1$ ($\ge 3$, $0$ real roots), and $\kappa(\SO(2))=+2$ ($\ge 6$, $0$ real roots), where $4x^2+3=\sum_{C\subset K_4\text{ cycle}}\mu_{K_4\setminus V(C)}(x)^2$ is the exact cycle-excess polynomial of $K_4$.
+\end{enumerate}
+
+\section{Preliminaries and the Four-Chebyshev Sum-of-Squares Theorem}\label{sec:four-cheb}
+
+Let $G=(V,E)$ be a finite simple graph with $n=|V|$ vertices, positive edge weights $w:E\to(0,\infty)$, and an arbitrary fixed orientation $\vec{E}$. Let $\Gamma\subset\U(d)$ be a compact Lie subgroup equipped with its normalized Haar measure (or a Haar-normalized coset $\OO(d)^-=\{W\in\OO(d):\det W=-1\}$ or $\SU_\theta(d)=\{W\in\U(d):\det W=e^{i\theta}\}$). For $U=(U_e)_{e\in E}\in\Gamma^E$, define the $dn\times dn$ Hermitian block-adjacency matrix $H_G(U)$ by
+\[
+\bigl(H_G(U)\bigr)_{u,v} :=
+\begin{cases}
+w_e U_e & \text{if }(u,v)=e\in\vec{E},\\
+w_e U_e^* & \text{if }(v,u)=e\in\vec{E},\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+For every subgroup $\Gamma\in\{\U(d),\SU(d),\OO(d),\SO(d),\USp(2m)\}$ and for $\OO(d)^-$, the Haar measure is invariant under $W\mapsto W^*=W^{-1}$, so $P_{G,\Gamma}(x):=\E[\det(xI_{dn}-H_G(U))]$ is independent of the choice of orientation $\vec{E}$. For the $\theta$-vacuum coset $\SU_\theta(d)$ on a cyclically oriented cycle $C_\ell$, we assign one edge Haar measure on $\SU_\theta(d)$ and the remaining $\ell-1$ edges Haar measure on $\SU(d)$ (equivalently, each edge carries $\SU_{\theta/\ell}(d)$ so the cycle holonomy is Haar-distributed on $\SU_\theta(d)$); by conjugation and $\cos(-\theta)=\cos\theta$, the resulting polynomial is also orientation-independent.
+
+Throughout, we use the four classical Chebyshev polynomial families~\cite{MasonHandscomb2002}, evaluated at $t=y/2$ (with $y=2\cos\theta$ on $[-2,2]$):
+\begin{align*}
+T_r(\cos\theta) &= \cos(r\theta), & U_r(\cos\theta) &= \frac{\sin((r+1)\theta)}{\sin\theta},\\
+V_r(\cos\theta) &= \frac{\cos\bigl((r+\tfrac{1}{2})\theta\bigr)}{\cos(\theta/2)} = U_r(\cos\theta)-U_{r-1}(\cos\theta),\\
+W_r(\cos\theta) &= \frac{\sin\bigl((r+\tfrac{1}{2})\theta\bigr)}{\sin(\theta/2)} = U_r(\cos\theta)+U_{r-1}(\cos\theta),
+\end{align*}
+with $U_{-1}:=0$, $V_0=W_0=U_0=T_0=1$. Note that $U_r(y/2)$ is monic in $y$ of degree $r$ with $U_0(y/2)=1$, $U_1(y/2)=y$, and $U_{r+2}(y/2)=y\,U_{r+1}(y/2)-U_r(y/2)$, while $2T_r(y/2)=U_r(y/2)-U_{r-2}(y/2)$ for $r\ge 2$.
+
+\begin{theorem}[Unicyclic Holonomy Reduction and Four-Chebyshev SOS Identities]\label{thm:four-cheb}
+Let $C_\ell$ ($\ell\ge 3$) be the unweighted $\ell$-cycle, and for any compact matrix ensemble $\Gamma\subset\U(d)$ define the single-holonomy polynomial
+\[
+Q_\Gamma(y) := \E_{W\sim\mathrm{Haar}(\Gamma)}\!\left[\det\!\left(y I_d - (W + W^*)\right)\right].
+\]
+Then $P_{C_\ell,\Gamma}(x) = Q_\Gamma\!\left(2 T_\ell(x/2)\right)$, and across all classical compact Lie groups and cosets the polynomials $Q_\Gamma(y)$ are given identically by:
+\begin{enumerate}
+\item[\textnormal{(a)}] \textbf{Reflected groups $\U(d)$ and $\OO(d)$ ($d\ge 1$):}
+\[
+Q_{\U(d)}(y) = Q_{\OO(d)}(y) = U_d(y/2).
+\]
+\item[\textnormal{(b)}] \textbf{Type $A_{d-1}$ ($\SU_\theta(d)$ and $\SU(d)$, $d\ge 1$):}
+\[
+Q_{\SU_\theta(d)}(y) = U_d(y/2) + 2(-1)^d\cos\theta, \qquad Q_{\SU(d)}(y) = U_d(y/2) + 2(-1)^d.
+\]
+\item[\textnormal{(c)}] \textbf{Type $C_m$ ($\USp(2m)$, $m\ge 1$):}
+\[
+Q_{\USp(2m)}(y) = \sum_{r=0}^m U_r(y/2)^2 = \frac{U_{2m+2}(y/2) - (2m+3)}{y^2 - 4} \ge 1 \quad (\forall\,y\in\R).
+\]
+\item[\textnormal{(d)}] \textbf{Type $D_m$ ($\SO(2m)$ and $\OO(2m)^-$, $m\ge 1$):}
+\begin{align*}
+Q_{\SO(2m)}(y) &= 2 + 4\sum_{r=1}^m T_r(y/2)^2 = U_{2m}(y/2) + (2m+1) \ge 2 \quad (\forall\,y\in\R),\\
+Q_{\OO(2m)^-}(y) &= (y^2 - 4)\sum_{r=0}^{m-1} U_r(y/2)^2 = U_{2m}(y/2) - (2m+1).
+\end{align*}
+\item[\textnormal{(e)}] \textbf{Type $B_m$ ($\SO(2m+1)$ and $\OO(2m+1)^-$, $m\ge 1$):}
+\begin{align*}
+Q_{\SO(2m+1)}(y) &= (y - 2)\sum_{r=0}^m W_r(y/2)^2 = U_{2m+1}(y/2) - (2m+2),\\
+Q_{\OO(2m+1)^-}(y) &= (y + 2)\sum_{r=0}^m V_r(y/2)^2 = U_{2m+1}(y/2) + (2m+2),
+\end{align*}
+where both $\sum_{r=0}^m W_r(y/2)^2 \ge 1$ and $\sum_{r=0}^m V_r(y/2)^2 \ge 1$ for all $y\in\R$.
+\item[\textnormal{(f)}] \textbf{Component-Average Resurrection ($d\ge 1$):}
+\[
+\frac{1}{2}\Bigl(Q_{\SO(d)}(y) + Q_{\OO(d)^-}(y)\Bigr) = U_d(y/2) = Q_{\OO(d)}(y).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Holonomy reduction).} Fix a spanning tree $P_\ell$ of $C_\ell$ with $\ell-1$ edges and one closing edge $e_\ell$. Performing a block-diagonal gauge conjugation $D=\mathrm{diag}(I_d, U_1, U_1 U_2, \dots, U_1\cdots U_{\ell-1})$ conjugates $H_{C_\ell}(U)$ to the block-adjacency matrix of $C_\ell$ whose tree edges carry $I_d$ and whose closing edge carries the holonomy $W=U_1\cdots U_\ell$, which is Haar-distributed on $\Gamma$ (for $\OO(d)^-$ and $\SU_\theta(d)$, by left/right Haar invariance of the identity component). Diagonalizing $W$ by a unitary $V\in\U(d)$ into $\mathrm{diag}(z_1,\dots,z_d)$ decouples $xI_{d\ell}-H_{C_\ell}(U)$ into $d$ scalar magnetic cycles $C_\ell(z_j)$ of size $\ell\times\ell$. Expanding the scalar magnetic cycle determinant along the first row gives
+\[
+\det\!\bigl(x I_\ell - A_{C_\ell(z)}\bigr) = U_\ell(x/2) - U_{\ell-2}(x/2) - (z + z^{-1}) = 2T_\ell(x/2) - (z + z^{-1}),
+\]
+since $U_\ell(x/2)-U_{\ell-2}(x/2)=2T_\ell(x/2)$ (and $U_{\ell-1}$ is the path determinant). Taking the product over $j=1,\dots,d$ yields $\det(xI_{d\ell}-H_{C_\ell}(U)) = \det\bigl(2T_\ell(x/2)I_d - (W+W^*)\bigr)$, and taking expectations gives $P_{C_\ell,\Gamma}(x) = Q_\Gamma(2T_\ell(x/2))$.
+
+\emph{Step 2 (Proof of (a) and (b) via Fourier--Andr\'eief).} For $W\in\U(d)$ with eigenvalues $e^{i\theta_1},\dots,e^{i\theta_d}$, Weyl's integration formula~\cite{Weyl1939} gives the density $\frac{1}{d!(2\pi)^d}\prod_{1\le j<k\le d}|e^{i\theta_j}-e^{i\theta_k}|^2$. Consider the Fourier coefficients $c_k(y):=\E_{W\sim\mathrm{Haar}(\U(d))}[(\det W)^{-k}\det(yI_d-(W+W^*))]$ for $k\in\Z$. Since $(\det W)^{-k}\det(yI_d-(W+W^*))=\prod_{j=1}^d e^{-ik\theta_j}(y-e^{i\theta_j}-e^{-i\theta_j})$ and $\prod_{j<k}|e^{i\theta_j}-e^{i\theta_k}|^2$ factors as $\det[e^{ir\theta_j}]\det[e^{-is\theta_j}]$, Andr\'eief's identity~\cite{Andreief1883} gives $c_k(y) = \det\!\bigl[A^{(k)}_{r,s}(y)\bigr]_{r,s=0}^{d-1}$, where
+\[
+A^{(k)}_{r,s}(y) = \int_0^{2\pi} e^{i(r-s-k)\theta}\bigl(y-e^{i\theta}-e^{-i\theta}\bigr)\,\frac{d\theta}{2\pi}
+= y\,\delta_{r-s,k} - \delta_{r-s,k+1} - \delta_{r-s,k-1}.
+\]
+If $k\ge 2$, then row $r=0$ has $r-s=-s\le 0 < k-1$, so row $0$ vanishes identically and $c_k(y)=0$; symmetrically, for $k\le -2$, column $s=0$ vanishes and $c_k(y)=0$. For $k=0$, $A^{(0)}(y)$ is the $d\times d$ tridiagonal Toeplitz matrix with $y$ on the diagonal and $-1$ on the sub/super-diagonals, whose determinant is $U_d(y/2)$ by standard two-step cofactor expansion, proving $Q_{\U(d)}(y)=c_0(y)=U_d(y/2)$. For $k=+1$, $A^{(+1)}_{r,s}(y)=-\delta_{r,s}+y\delta_{r-s,1}-\delta_{r-s,2}$ is lower triangular with every diagonal entry equal to $-1$, so $c_{+1}(y)=(-1)^d$; symmetrically, $A^{(-1)}(y)=(A^{(+1)}(y))^T$ is upper triangular with diagonal $-1$, so $c_{-1}(y)=(-1)^d$. Disintegrating Haar measure on $\U(d)$ over $\det:\U(d)\to S^1$ (whose fiber over $e^{i\theta}$ is $\SU_\theta(d)$) gives the finite Fourier series
+\[
+Q_{\SU_\theta(d)}(y) = \sum_{k=-1}^{1} c_k(y) e^{ik\theta} = U_d(y/2) + (-1)^d(e^{i\theta}+e^{-i\theta}) = U_d(y/2) + 2(-1)^d\cos\theta.
+\]
+Setting $\theta=0$ gives $Q_{\SU(d)}(y)=U_d(y/2)+2(-1)^d$, completing (b).
+
+\emph{Step 3 (Proof of (c)--(f) via Weyl--Andr\'eief--Cauchy--Binet and four Chebyshev families).} For every $W$ in $\USp(2m)$, $\SO(2m)$, $\OO(2m)^-$, $\SO(2m+1)$, or $\OO(2m+1)^-$, the non-real eigenvalues occur in conjugate pairs $(e^{i\theta_j},e^{-i\theta_j})$ ($\theta_j\in[0,\pi]$), contributing $(y-2\cos\theta_j)^2$ to $\det(yI_d-(W+W^*))$, alongside deterministic eigenvalues $+1$ (factor $y-2$) or $-1$ (factor $y+2$). In each case Weyl's density~\cite{Weyl1939} is a squared Vandermonde $\bigl(\det[\phi_{s-1}(\theta_j)]_{j,s=1}^m\bigr)^2$ with respect to an orthonormal Chebyshev basis $\{\phi_r\}_{r\ge 0}$ on $[0,\pi]$:
+\begin{itemize}
+\item \emph{$\USp(2m)$ ($d\mu=\frac{2}{\pi}\sin^2\theta\,d\theta$):} $\phi_r(\theta)=U_r(\cos\theta)$. Multiplication by $y-2\cos\theta$ maps $\phi_c$ ($0\le c\le m-1$) to $y\phi_c-\phi_{c-1}-\phi_{c+1}$ (with $\phi_{-1}=0$), represented by the $(m+1)\times m$ tridiagonal matrix $A_{\USp}(y)$ with $y$ on the diagonal and $-1$ on the two adjacent diagonals. By Andr\'eief's identity, $Q_{\USp(2m)}(y)=\det(A_{\USp}(y)^T A_{\USp}(y))$. By the Cauchy--Binet theorem, $\det(A^T A)=\sum_{r=0}^m (\det A_{-r})^2$, where deleting row $r$ splits $A_{\USp}(y)$ into an $r\times r$ tridiagonal Toeplitz block (determinant $U_r(y/2)$) and an $(m-r)\times(m-r)$ upper-triangular block with $-1$ on the diagonal (determinant $(-1)^{m-r}$). Hence $Q_{\USp(2m)}(y)=\sum_{r=0}^m U_r(y/2)^2$.
+\item \emph{$\SO(2m)$ ($d\mu=\frac{1}{\pi}d\theta$):} $\phi_0(\theta)=1$ and $\phi_r(\theta)=\sqrt{2}\,T_r(\cos\theta)$ for $r\ge 1$. Since $2\cos\theta\cdot 1 = \sqrt{2}\,\phi_1$ and $2\cos\theta\cdot \phi_1 = \sqrt{2}\,\phi_0+\phi_2$, multiplication by $y-2\cos\theta$ on $\{\phi_0,\dots,\phi_{m-1}\}$ is represented by the $(m+1)\times m$ matrix $A_{\SO(2m)}(y)$ with $y$ on the diagonal, $-\sqrt{2}$ at $(1,0)$ and $(0,1)$, and $-1$ on the remaining sub/super-diagonal entries. Deleting row $0$ leaves an upper-triangular block with diagonal $(-\sqrt{2},-1,\dots,-1)$ (squared determinant $2$); deleting row $r\ge 1$ splits into an $r\times r$ block of determinant $2T_r(y/2)$ (easily checked by cofactor expansion from row $0$: $y U_{r-1}-2 U_{r-2}=2T_r$) and a triangular block with diagonal $-1$. Cauchy--Binet therefore gives $Q_{\SO(2m)}(y)=2+4\sum_{r=1}^m T_r(y/2)^2$.
+\item \emph{$\OO(2m)^-$:} Every $W\in\OO(2m)^-$ has deterministic eigenvalues $+1$ and $-1$ plus $m-1$ conjugate pairs whose Weyl density on $[0,\pi]^{m-1}$ is identical to that of $\USp(2m-2)$~\cite{Weyl1939}. Hence $Q_{\OO(2m)^-}(y)=(y-2)(y+2)Q_{\USp(2m-2)}(y)=(y^2-4)\sum_{r=0}^{m-1} U_r(y/2)^2$.
+\item \emph{$\SO(2m+1)$ ($d\mu=\frac{2}{\pi}\sin^2(\theta/2)\,d\theta$):} Every $W\in\SO(2m+1)$ has deterministic eigenvalue $+1$ (factor $y-2$) and $m$ conjugate pairs with orthonormal basis $\phi_r(\theta)=W_r(\cos\theta)$~\cite{MasonHandscomb2002}. Because $2\cos\theta\cdot W_0(\cos\theta) = W_1(\cos\theta) - W_0(\cos\theta)$ while $2\cos\theta\cdot W_c = W_{c+1}+W_{c-1}$ for $c\ge 1$, the multiplication matrix $A_{\SO(2m+1)}(y)$ differs from $A_{\USp}(y)$ only in its $(0,0)$ entry, which is $y+1$. Deleting row $r$ yields an $r\times r$ block whose determinant satisfies $D_0=1$, $D_1=y+1$, $D_r=y D_{r-1}-D_{r-2}$, i.e., $D_r(y)=W_r(y/2)$. Cauchy--Binet gives $Q_{\SO(2m+1)}(y)=(y-2)\sum_{r=0}^m W_r(y/2)^2$.
+\item \emph{$\OO(2m+1)^-$:} The bijection $W\mapsto -W$ maps $\SO(2m+1)$ onto $\OO(2m+1)^-$ preserving Haar measure, so $Q_{\OO(2m+1)^-}(y)=(-1)^{2m+1}Q_{\SO(2m+1)}(-y)=(y+2)\sum_{r=0}^m W_r(-y/2)^2=(y+2)\sum_{r=0}^m V_r(y/2)^2$, since $W_r(-t)=(-1)^r V_r(t)$.
+\end{itemize}
+
+\emph{Step 4 (Closed-form Chebyshev telescoping and component resurrection).} Using the standard Chebyshev addition identity $U_{a+b+2}=U_{a+1}U_{b+1}-U_a U_b$ and Cassini's identity $U_{k+1}^2-U_{k+2}U_k=1$ (all formally verified in Lean~4, Section~\ref{sec:verif}), one obtains the four exact telescoping step identities for every $r\ge 0$ and $y\in\R$:
+\begin{align*}
+(y^2-4)\,U_r(y/2)^2 &= U_{2r+2}(y/2) - U_{2r}(y/2) - 2,\\
+(2T_{r+1}(y/2))^2 &= U_{2r+2}(y/2) - U_{2r}(y/2) + 2,\\
+(y-2)\,W_{r+1}(y/2)^2 &= U_{2r+3}(y/2) - U_{2r+1}(y/2) - 2,\\
+(y+2)\,V_{r+1}(y/2)^2 &= U_{2r+3}(y/2) - U_{2r+1}(y/2) + 2.
+\end{align*}
+Summing each identity over $r$ immediately collapses the sums of squares into the closed forms in (c), (d), and (e). Since $U_0=W_0=V_0=1$, the sums of squares are bounded below by $1$, $2$, $1$, and $1$ respectively. Averaging $\SO(d)$ and $\OO(d)^-$ cancels $\pm(-1)^d(d+1)$ identically, proving (f) and the $\OO(d)$ half of (a).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.45\textwidth,
+  height=5.6cm,
+  xlabel={$y$},
+  ylabel={$Q_\Gamma(y)$ at $d=4$},
+  xmin=-2.15, xmax=2.15,
+  ymin=-6.8, ymax=11.5,
+  grid=both,
+  grid style={gray!20},
+  legend style={font=\scriptsize, at={(0.5,0.98)}, anchor=north, legend columns=2, draw=gray!50, fill=white, fill opacity=0.95},
+  title style={font=\small\bfseries},
+  title={(a) Four-Chebyshev Collapse ($d=4$)},
+]
+\addplot[black, thick, dashed, domain=-2.15:2.15, forget plot] {0};
+\addplot[blue!75!black, very thick, smooth] coordinates {
+(-2.05,6.054) (-1.95,4.052) (-1.85,2.446) (-1.75,1.191) (-1.65,0.245) (-1.55,-0.435) (-1.45,-0.887) (-1.35,-1.146) (-1.25,-1.246) (-1.15,-1.218) (-1.05,-1.092) (-0.95,-0.893) (-0.85,-0.645) (-0.75,-0.371) (-0.65,-0.089) (-0.55,0.184) (-0.45,0.434) (-0.35,0.648) (-0.25,0.816) (-0.15,0.933) (-0.05,0.993) (0.05,0.993) (0.15,0.933) (0.25,0.816) (0.35,0.648) (0.45,0.434) (0.55,0.184) (0.65,-0.089) (0.75,-0.371) (0.85,-0.645) (0.95,-0.893) (1.05,-1.092) (1.15,-1.218) (1.25,-1.246) (1.35,-1.146) (1.45,-0.887) (1.55,-0.435) (1.65,0.245) (1.75,1.191) (1.85,2.446) (1.95,4.052) (2.05,6.054)
+};
+\addlegendentry{$\U(4),\OO(4)$ (4 roots)}
+\addplot[red!80!black, thick, smooth] coordinates {
+(-2.05,8.054) (-1.95,6.052) (-1.85,4.446) (-1.75,3.191) (-1.65,2.245) (-1.55,1.565) (-1.45,1.113) (-1.35,0.854) (-1.25,0.754) (-1.15,0.782) (-1.05,0.908) (-0.95,1.107) (-0.85,1.355) (-0.75,1.629) (-0.65,1.911) (-0.55,2.184) (-0.45,2.434) (-0.35,2.648) (-0.25,2.816) (-0.15,2.933) (-0.05,2.993) (0.05,2.993) (0.15,2.933) (0.25,2.816) (0.35,2.648) (0.45,2.434) (0.55,2.184) (0.65,1.911) (0.75,1.629) (0.85,1.355) (0.95,1.107) (1.05,0.908) (1.15,0.782) (1.25,0.754) (1.35,0.854) (1.45,1.113) (1.55,1.565) (1.65,2.245) (1.75,3.191) (1.85,4.446) (1.95,6.052) (2.05,8.054)
+};
+\addlegendentry{$\SU(4)$ (0 roots)}
+\addplot[orange!85!black, thick, densely dashed, smooth] coordinates {
+(-1.85,7.446) (-1.75,6.191) (-1.65,5.245) (-1.55,4.565) (-1.45,4.113) (-1.35,3.854) (-1.25,3.754) (-1.15,3.782) (-1.05,3.908) (-0.95,4.107) (-0.85,4.355) (-0.75,4.629) (-0.65,4.911) (-0.55,5.184) (-0.45,5.434) (-0.35,5.648) (-0.25,5.816) (-0.15,5.933) (-0.05,5.993) (0.05,5.993) (0.15,5.933) (0.25,5.816) (0.35,5.648) (0.45,5.434) (0.55,5.184) (0.65,4.911) (0.75,4.629) (0.85,4.355) (0.95,4.107) (1.05,3.908) (1.15,3.782) (1.25,3.754) (1.35,3.854) (1.45,4.113) (1.55,4.565) (1.65,5.245) (1.75,6.191) (1.85,7.446)
+};
+\addlegendentry{$\SO(4)$ (0 roots)}
+\addplot[teal!75!black, thick, dashdotted, smooth] coordinates {
+(-1.75,8.316) (-1.65,6.690) (-1.55,5.370) (-1.45,4.318) (-1.35,3.499) (-1.25,2.879) (-1.15,2.427) (-1.05,2.113) (-0.95,1.912) (-0.85,1.800) (-0.75,1.754) (-0.65,1.756) (-0.55,1.789) (-0.45,1.839) (-0.35,1.893) (-0.25,1.941) (-0.15,1.978) (-0.05,1.998) (0.05,1.998) (0.15,1.978) (0.25,1.941) (0.35,1.893) (0.45,1.839) (0.55,1.789) (0.65,1.756) (0.75,1.754) (0.85,1.800) (0.95,1.912) (1.05,2.113) (1.15,2.427) (1.25,2.879) (1.35,3.499) (1.45,4.318) (1.55,5.370) (1.65,6.690) (1.75,8.316)
+};
+\addlegendentry{$\USp(4)$ (0 roots)}
+\addplot[violet!80!black, thick, smooth] coordinates {
+(-2.15,3.500) (-2.05,1.054) (-1.95,-0.948) (-1.85,-2.554) (-1.75,-3.809) (-1.65,-4.755) (-1.55,-5.435) (-1.45,-5.887) (-1.35,-6.146) (-1.25,-6.246) (-1.15,-6.218) (-1.05,-6.092) (-0.95,-5.893) (-0.85,-5.645) (-0.75,-5.371) (-0.65,-5.089) (-0.55,-4.816) (-0.45,-4.566) (-0.35,-4.352) (-0.25,-4.184) (-0.15,-4.067) (-0.05,-4.007) (0.05,-4.007) (0.15,-4.067) (0.25,-4.184) (0.35,-4.352) (0.45,-4.566) (0.55,-4.816) (0.65,-5.089) (0.75,-5.371) (0.85,-5.645) (0.95,-5.893) (1.05,-6.092) (1.15,-6.218) (1.25,-6.246) (1.35,-6.146) (1.45,-5.887) (1.55,-5.435) (1.65,-4.755) (1.75,-3.809) (1.85,-2.554) (1.95,-0.948) (2.05,1.054) (2.15,3.500)
+};
+\addlegendentry{$\OO(4)^-$ (2 roots $\pm 2$)}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=5.6cm,
+  xlabel={Dimension $d$},
+  ylabel={Real-root fraction $N_{\R}(Q_\Gamma)/d$},
+  xmin=1.5, xmax=36.5,
+  ymin=-0.04, ymax=1.08,
+  grid=both,
+  grid style={gray!20},
+  legend style={font=\scriptsize, at={(0.97,0.82)}, anchor=north east, draw=gray!50, fill=white, fill opacity=0.92},
+  title style={font=\small\bfseries},
+  title={(b) Three-Tier Trichotomy ($1$, $1/3$, $0$)},
+]
+\addplot[blue!75!black, very thick, domain=2:36] {1};
+\addlegendentry{$\U(d),\OO(d)$ ($=1$)}
+\addplot[black!60, dashed, thick, domain=2:36] {1/3};
+\addlegendentry{Asymptotic $1/3$}
+\addplot[red!80!black, thick, mark=*, mark size=1.3pt] coordinates {
+(2,0.0000) (3,0.3333) (4,0.0000) (5,0.2000) (6,0.0000) (7,0.1429) (8,0.5000) (9,0.3333) (10,0.4000) (11,0.2727) (12,0.3333) (13,0.2308) (14,0.2857) (15,0.3333) (16,0.2500) (17,0.2941) (18,0.2222) (19,0.2632) (20,0.4000) (21,0.3333) (22,0.3636) (23,0.3043) (24,0.3333) (25,0.2800) (26,0.3077) (27,0.3333) (28,0.2857) (29,0.3103) (30,0.2667) (31,0.2903) (32,0.3750) (33,0.3333) (34,0.3529) (35,0.3143) (36,0.3333)
+};
+\addlegendentry{$\SU(d)$ (mod-12 law)}
+\addplot[violet!80!black, thick, densely dotted, mark=square*, mark size=1.1pt] coordinates {
+(2,1.0000) (3,0.3333) (4,0.5000) (5,0.2000) (6,0.3333) (7,0.1429) (8,0.2500) (9,0.1111) (10,0.2000) (11,0.0909) (12,0.1667) (13,0.0769) (14,0.1429) (15,0.0667) (16,0.1250) (17,0.0588) (18,0.1111) (19,0.0526) (20,0.1000) (21,0.0476) (22,0.0909) (23,0.0435) (24,0.0833) (25,0.0400) (26,0.0769) (27,0.0370) (28,0.0714) (29,0.0345) (30,0.0667) (31,0.0323) (32,0.0625) (33,0.0303) (34,0.0588) (35,0.0286) (36,0.0556)
+};
+\addlegendentry{$\OO(d)^-$ ($\le 2/d$)}
+\addplot[orange!85!black, thick, densely dashed] coordinates {
+(2,0.0000) (3,0.3333) (4,0.0000) (5,0.2000) (6,0.0000) (7,0.1429) (8,0.0000) (9,0.1111) (10,0.0000) (11,0.0909) (12,0.0000) (13,0.0769) (14,0.0000) (15,0.0667) (16,0.0000) (17,0.0588) (18,0.0000) (19,0.0526) (20,0.0000) (21,0.0476) (22,0.0000) (23,0.0435) (24,0.0000) (25,0.0400) (26,0.0000) (27,0.0370) (28,0.0000) (29,0.0345) (30,0.0000) (31,0.0323) (32,0.0000) (33,0.0303) (34,0.0000) (35,0.0286) (36,0.0000)
+};
+\addlegendentry{$\SO(d)$ ($0$ or $1/d$)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Four-Chebyshev collapse and the three-tier real-root trichotomy.} \textbf{(a)} Exact holonomy polynomials $Q_\Gamma(y)$ at $d=4$: while $\U(4)$ and $\OO(4)$ share $U_4(y/2)$ ($4$ real roots), $\SU(4)$, $\SO(4)$, and $\USp(4)$ lift strictly above the real axis ($0$ real roots), and $\OO(4)^-$ retains only $y=\pm 2$. Averaging $\SO(4)$ and $\OO(4)^-$ cancels $\pm 5$ identically and resurrects all $4$ real roots. \textbf{(b)} Exact real-root fraction $N_{\R}(Q_\Gamma)/d$ for $d=2,\dots,36$, displaying the sharp separation between $1$ ($\U,\OO$), the exact mod-$12$ $1/3$ staircase ($\SU$), and $O(1/d)\to 0$ ($\SO,\OO^-,\USp$).}
+\label{fig:collapse}
+\end{figure}
+
+\section{Exact Real-Root Collapse and the $\SU(d)$ Mod-12 One-Third Law}\label{sec:mod12}
+
+Theorem~\ref{thm:four-cheb} immediately settles the real-root counts for types $B_m,C_m,D_m$, and reveals an unexpectedly sharp arithmetic law for type $A_{d-1}$ ($\SU(d)$).
+
+\begin{theorem}[Real-Root Collapse and Exact $\SU(d)$ Mod-12 Law]\label{thm:real-roots}
+Let $N_{\R}(P)$ denote the number of real roots of a polynomial $P$ counted with multiplicity.
+\begin{enumerate}
+\item[\textnormal{(a)}] \textbf{Total collapse for types $B_m, C_m, D_m$ ($m\ge 1$):}
+\begin{align*}
+N_{\R}(Q_{\USp(2m)}) &= N_{\R}(Q_{\SO(2m)}) = 0,\\
+N_{\R}(Q_{\SO(2m+1)}) &= N_{\R}(Q_{\OO(2m+1)^-}) = 1,\qquad
+N_{\R}(Q_{\OO(2m)^-}) = 2,
+\end{align*}
+with the sole real roots being simple deterministic roots at $y=+2$ ($\SO(2m+1)$), $y=-2$ ($\OO(2m+1)^-$), and $y=\pm 2$ ($\OO(2m)^-$).
+\item[\textnormal{(b)}] \textbf{Exact $\SU(d)$ mod-$12$ one-third law ($d\ge 2$):} Every real root of $Q_{\SU(d)}(y)=U_d(y/2)+2(-1)^d$ is simple and lies strictly inside $(-2,2)$, and the exact real-root count is
+\begin{equation}\label{eq:su-mod12}
+N_{\R}\!\left(Q_{\SU(d)}\right) =
+\begin{cases}
+2\left\lfloor\dfrac{d-3}{6}\right\rfloor + 1 & \text{if } d\text{ is odd},\\[8pt]
+4\left\lfloor\dfrac{d+4}{12}\right\rfloor & \text{if } d\text{ is even}.
+\end{cases}
+\end{equation}
+In particular, $Q_{\SU(d)}$ is \emph{never} real-rooted for any $d\ge 2$; it has $0$ real roots precisely for $d\in\{2,4,6\}$; it vanishes at $y=\pm\sqrt{3}$ if and only if $d\equiv 8\pmod{12}$; and it obeys the sharp universal pinching bounds
+\begin{equation}\label{eq:su-pinch}
+d - 6 \;\le\; 3\,N_{\R}\!\left(Q_{\SU(d)}\right) \;\le\; d + 4 \qquad (\forall\, d\ge 2),
+\end{equation}
+whence $\lim_{d\to\infty} N_{\R}(Q_{\SU(d)})/d = 1/3$.
+\item[\textnormal{(c)}] \textbf{Exact preservation on cycles $C_\ell$ ($\ell\ge 3$):} Every real root $y_0\in(-2,2)$ of $Q_{\SU(d)}$ lifts to $\ell$ distinct simple real roots of $P_{C_\ell,\SU(d)}(x)=Q_{\SU(d)}(2T_\ell(x/2))$ in $(-2,2)$, while non-real roots of $Q_{\SU(d)}$ lift to non-real roots; thus $N_{\R}(P_{C_\ell,\SU(d)})=\ell\,N_{\R}(Q_{\SU(d)})$ and the real-root fraction $N_{\R}(P_{C_\ell,\SU(d)})/(d\ell)=N_{\R}(Q_{\SU(d)})/d$ is independent of $\ell$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (a) follows immediately from the strict positivity lower bounds ($\ge 1$ and $\ge 2$) in Theorem~\ref{thm:four-cheb}(c)--(e), while Part (c) follows because $2T_\ell(x/2)\in[-2,2]$ for $x\in[-2,2]$ takes every value in $(-2,2)$ at $\ell$ distinct points and maps $\R\setminus[-2,2]$ outside $[-2,2]$.
+
+We now prove Part (b) for all $d\ge 2$. For $d=2$, $Q_{\SU(2)}(y)=y^2+1>0$ has $0$ real roots, matching~\eqref{eq:su-mod12}. Assume $d\ge 3$ and set $N:=d+1\ge 4$. For $|y|\ge 2$, write $y=\pm 2\cosh u$ ($u\ge 0$): then $|U_d(y/2)|=\frac{\sinh(Nu)}{\sinh u}\ge N\ge 4 > 2$, so $Q_{\SU(d)}$ has no real roots outside $(-2,2)$. Setting $y=2\cos\theta$ with $\theta\in(0,\pi)$, the equation $Q_{\SU(d)}(2\cos\theta)=0$ is equivalent to
+\begin{equation}\label{eq:trig-su}
+\sin(N\theta) = 2(-1)^{d+1}\sin\theta = 2(-1)^N\sin\theta.
+\end{equation}
+Partition $(0,\pi)$ into the $N$ half-lobe intervals $I_k:=\bigl(\frac{k\pi}{N},\frac{(k+1)\pi}{N}\bigr)$ for $k=0,\dots,N-1$ (at the endpoints $\theta=k\pi/N$, $\sin(N\theta)=0\ne 2(-1)^N\sin\theta$). On $I_k$, $\sin(N\theta)$ has sign $(-1)^k$, so solutions of~\eqref{eq:trig-su} can occur \emph{only} on intervals with $(-1)^k=(-1)^N$, i.e., $k\equiv N\pmod 2$, where~\eqref{eq:trig-su} becomes
+\[
+h_N(\theta) := |\sin(N\theta)| - 2\sin\theta = 0.
+\]
+On each such admissible interval $I_k$, define its midpoint $\theta_k^*:=\frac{(k+1/2)\pi}{N}$, and note the symmetry $h_N(\pi-\theta)=h_N(\theta)$. Since $\sin(N\theta)$ is strictly concave on $I_k$ (with second derivative $-N^2|\sin(N\theta)|$) while $-2\sin\theta$ has second derivative $+2\sin\theta$, at every point $\theta\in I_k$ where $h_N(\theta)\ge 0$ we have $|\sin(N\theta)|\ge 2\sin\theta$ and therefore
+\[
+h_N''(\theta) = -N^2|\sin(N\theta)| + 2\sin\theta \le -(N^2-1)\,2\sin\theta < 0.
+\]
+Consequently, on each admissible interval $I_k$, the set $\{h_N\ge 0\}$ is either empty, a single point (if $\max_{I_k} h_N=0$), or a closed subinterval containing no critical points of $h_N$ at its endpoints; hence $I_k$ contains \emph{at most $2$ roots} (strictly $2$ simple roots if $\max_{I_k} h_N > 0$, a double root if $\max_{I_k} h_N = 0$, and $0$ roots if $\max_{I_k} h_N < 0$).
+
+We now classify every admissible $I_k$ by its midpoint $\theta_k^*$ (by $\theta\leftrightarrow\pi-\theta$ symmetry, assume $\theta_k^*\le\pi/2$):
+\begin{itemize}
+\item \emph{Case 1: $\theta_k^* < \pi/6$.} At the midpoint $\theta_k^*$, we have $2\sin\theta_k^* < 2\sin(\pi/6)=1=|\sin(N\theta_k^*)|$, so $h_N(\theta_k^*)>0$. Since $h_N<0$ at both endpoints of $I_k$, strict concavity on $\{h_N\ge 0\}$ guarantees \emph{exactly $2$ simple roots} in $I_k$.
+\item \emph{Case 2: $\theta_k^* = \pi/6$.} This occurs iff $\frac{k+1/2}{N}=\frac{1}{6}$, i.e., $N=6k+3$, which requires $N\equiv 3\pmod 6$ and $k$ odd (so $k\equiv N\pmod 2$ is automatically satisfied). At $\theta_k^*=\pi/6$, $h_N(\pi/6)=1-1=0$, while $h_N'(\pi/6)=0-2\cos(\pi/6)=-\sqrt{3}<0$. Hence $h_N(\pi/6-\varepsilon)>0$ for small $\varepsilon>0$, so $\max_{I_k} h_N > 0$, and $I_k$ contains \emph{exactly $2$ simple roots}---one of which is $\theta=\pi/6$ itself, i.e., $y=2\cos(\pi/6)=\sqrt{3}$. Because $N=d+1$ and $N=6k+3$ with $k$ odd means $N\equiv 9\pmod{12}$, this happens if and only if $d\equiv 8\pmod{12}$ (giving both $y=+\sqrt{3}$ and, by symmetry, $y=-\sqrt{3}$).
+\item \emph{Case 3: $\theta_k^* > \pi/6$ (and $\theta_k^*\le\pi/2$).} Because $\frac{k+1/2}{N}=\frac{2k+1}{2N}$ and $\frac{1}{6}=\frac{N}{6N}$ are rational multiples of $\frac{1}{6N}$, any $\theta_k^*>\pi/6$ satisfies $\theta_k^*-\frac{\pi}{6}\ge \frac{\pi}{6N}$. We claim $h_N(\theta)<0$ identically on $I_k$. Indeed, if $\theta\in I_k$ satisfies $\theta\ge\pi/6$, then $2\sin\theta\ge 1\ge|\sin(N\theta)|$, with strict inequality except possibly at $\theta=\pi/6$, which cannot equal $\theta_k^*$ here (hence $|\sin(N\pi/6)|<1$). Thus suppose $\theta\in I_k$ satisfies $\theta<\pi/6$, and set $\varepsilon:=\frac{\pi}{6}-\theta>0$ and $u:=N\varepsilon$. Since $\theta>\frac{k\pi}{N}=\theta_k^*-\frac{\pi}{2N}\ge \frac{\pi}{6}-\frac{\pi}{3N}$, we have $u\in(0,\pi/3)$. On $[0,\pi/3]$, $\frac{d}{dt}\cos(t+\pi/6)=-\sin(t+\pi/6)\le -\frac{1}{2}$, so
+\[
+|\sin(N\theta)| = \cos\!\bigl(N(\theta_k^*-\theta)\bigr) \le \cos\!\left(u + \frac{\pi}{6}\right) \le \frac{\sqrt{3}}{2} - \frac{1}{2}u,
+\]
+whereas $\sin'(t)=\cos t\le 1$ gives $2\sin(\pi/6-\varepsilon)\ge 1-2\varepsilon = 1-\frac{2u}{N}$. Subtracting yields
+\begin{equation}\label{eq:four-line}
+h_N(\theta) \;\le\; \left(\frac{\sqrt{3}}{2}-1\right) + \left(\frac{2}{N}-\frac{1}{2}\right)u \;<\; 0 \qquad (\forall\,N\ge 4,\ u>0),
+\end{equation}
+since $\frac{\sqrt{3}}{2}-1<-0.133<0$ and $\frac{2}{N}-\frac{1}{2}\le 0$ for all $N\ge 4$. Hence $I_k$ contains \emph{$0$ real roots}.
+\end{itemize}
+By the symmetry $h_N(\pi-\theta)=h_N(\theta)$, the identical classification holds for admissible intervals $I_k$ with $\theta_k^*\ge \pi/2$ in terms of $\pi-\theta_k^*\le\pi/6$, except for the boundary interval $I_0=(0,\pi/N)$ when $k=0$ is admissible. Counting all admissible intervals by parity of $d$ yields:
+\begin{itemize}
+\item When $d$ is \emph{even} ($N=d+1$ is odd): admissible indices satisfy $k$ odd ($k=1,3,\dots,N-2$), and $k$ is admissible iff $N-1-k$ is admissible (since $N-1=d$ is even). The condition $\theta_k^*\le\pi/6 \iff 6k+3\le d+1 \iff k\le\frac{d-2}{6}$ is satisfied by exactly $\bigl\lfloor\frac{d+4}{12}\bigr\rfloor$ odd integers $k\ge 1$. Each such $k$ contributes $2$ simple roots in $(0,\pi/6]$ and $2$ symmetric simple roots in $[5\pi/6,\pi)$, totaling $4\lfloor(d+4)/12\rfloor$ simple real roots.
+\item When $d$ is \emph{odd} ($N=d+1$ is even): admissible indices satisfy $k$ even ($k=0,2,\dots,N-2$). On $I_0=(0,\pi/N)$, we have $h_N(0)=0$ and $h_N'(0)=N-2>0$, while $h_N(\pi/N)=-2\sin(\pi/N)<0$; by strict concavity on $\{h_N\ge 0\}$, $I_0$ contains \emph{exactly $1$ simple root} in $(0,\pi/N)$ (the endpoint $\theta=0$ corresponds to $y=2$, where $Q_{\SU(d)}(2)=d-1\ge 2>0$). Every remaining even $k=2m$ ($m\ge 1$) with $\theta_k^*\le\pi/6$ satisfies $12m+3\le d+1 \iff m\le\lfloor\frac{d-2}{12}\rfloor$, contributing $2\lfloor\frac{d-2}{12}\rfloor$ simple roots in $(\pi/N,\pi/6]$. On the right half $(\pi/2,\pi)$, the admissible even indices are $k=N-2-2j$ ($j\ge 0$), for which $\pi-\theta_k^*=\frac{(2j+3/2)\pi}{N}\le\frac{\pi}{6} \iff 12j+9\le d+1 \iff j\le\frac{d-8}{12}$; for every odd $d\ge 3$ there are $\lfloor\frac{d+4}{12}\rfloor$ such non-negative integers $j$ (each contributing $2$ simple roots). Note also that $\theta_k^*=\pi/6$ and $\pi-\theta_k^*=\pi/6$ cannot occur when $N$ is even, since $6k+3$ is odd. Summing all contributions gives
+\[
+N_{\R}\!\left(Q_{\SU(d)}\right) = 1 + 2\left\lfloor\frac{d-2}{12}\right\rfloor + 2\left\lfloor\frac{d+4}{12}\right\rfloor = 2\left\lfloor\frac{d-3}{6}\right\rfloor + 1,
+\]
+where the final identity holds for every odd $d=6q+r+3$ ($r\in\{0,2,4\}$) by checking even $q=2s$ ($\lfloor\frac{12s+1+r}{12}\rfloor+\lfloor\frac{12s+7+r}{12}\rfloor=s+s=q$) and odd $q=2s+1$ ($\lfloor\frac{12s+7+r}{12}\rfloor+\lfloor\frac{12s+13+r}{12}\rfloor=s+(s+1)=q$).
+\end{itemize}
+Thus~\eqref{eq:su-mod12} holds with exact equality for all $d\ge 2$, and the sharp pinching bounds~\eqref{eq:su-pinch} follow directly from integer division (formally proved in Lean~4).
+\end{proof}
+
+\section{Exact Critical Phase Transitions Under Orientation Bias and $\theta$-Vacua}\label{sec:phase}
+
+Because $\OO(d)$ is real-rooted while $\SO(d)$ and $\OO(d)^-$ collapse, it is natural to interpolate continuously between the two components. For $\gamma\in[-1,1]$, define the \emph{orientation-biased orthogonal ensemble} $\OO(d)^{(\gamma)}$ assigning probability $\frac{1+\gamma}{2}$ to Haar measure on $\SO(d)$ and $\frac{1-\gamma}{2}$ to Haar measure on $\OO(d)^-$, so that $\gamma=\E[\det W]$. By Theorem~\ref{thm:four-cheb}(d)--(e),
+\begin{equation}\label{eq:biased-o}
+Q_{\OO(d)^{(\gamma)}}(y) = U_d(y/2) + (-1)^d(d+1)\gamma,
+\end{equation}
+while for the $\theta$-vacuum coset $\SU_\theta(d)$, Theorem~\ref{thm:four-cheb}(b) gives $Q_{\SU_\theta(d)}(y) = U_d(y/2) + 2(-1)^d\cos\theta$. Both are constant shifts $U_d(y/2)+c$ of $U_d(y/2)$, whose exact real-rootedness threshold is governed by a remarkably clean identity for the interior extrema of $U_d$.
+
+\begin{theorem}[Exact Real-Rootedness Phase Boundaries]\label{thm:phase}
+For every $d\ge 2$, let $c_{\min}(d)<0<c_{\max}(d)$ denote the endpoints of the maximal closed interval $c\in[c_{\min}(d),c_{\max}(d)]$ on which $U_d(y/2)+c$ is real-rooted (with $c_{\min}(2):=-\infty$ since $y^2-1+c$ is real-rooted for all $c\le 1$). Then:
+\begin{enumerate}
+\item[\textnormal{(a)}] \textbf{Universal critical-value lower bound:} Every interior critical point $y^*=2\cos\theta^*\in(-2,2)$ of $U_d(y/2)$ satisfies
+\begin{equation}\label{eq:crit-val}
+U_d(\cos\theta^*)^2 \;=\; \frac{1}{1 - \left(1 - \frac{1}{(d+1)^2}\right)\cos^2\theta^*} \;\ge\; 1,
+\end{equation}
+with equality if and only if $\theta^*=\pi/2$ (i.e., $y^*=0$, which is a critical point iff $d=2m$ is even, where $U_{2m}(0)=(-1)^m$).
+\item[\textnormal{(b)}] \textbf{Universal real-rootedness window:} For every $d\ge 2$, $U_d(y/2)+c$ is real-rooted whenever $|c|\le 1$. Consequently:
+\begin{itemize}
+\item $Q_{\OO(d)^{(\gamma)}}(y)$ is real-rooted whenever $|\gamma|\le \frac{1}{d+1}$;
+\item $Q_{\SU_\theta(d)}(y)$ is real-rooted whenever $|\cos\theta|\le \frac{1}{2}$ (i.e., $\theta\in[\pi/3,2\pi/3]$, an exact half-circle).
+\end{itemize}
+\item[\textnormal{(c)}] \textbf{Exact rational boundary for every even $d=2m$:} At $y=0$, the boundary $|c|=1$ is \emph{sharp} on one side:
+\begin{itemize}
+\item For $d=4k+2$ ($k\ge 0$): $c_{\max}(d)=+1$, giving exact upper bias threshold $\gamma_c^+(4k+2)=\frac{1}{4k+3}$ and exact angle threshold $\theta_c=\pi/3$.
+\item For $d=4k$ ($k\ge 1$): $c_{\min}(d)=-1$, giving exact lower bias threshold $\gamma_c^-(4k)=-\frac{1}{4k+1}$ and exact angle threshold $\theta_c=2\pi/3$.
+\end{itemize}
+At the threshold $c=(-1)^{m+1}$, $y=0$ is a double root and all $2m$ roots are real; for any $c$ strictly past the threshold, a conjugate pair immediately lifts off $\R$ at $y=0$.
+\item[\textnormal{(d)}] \textbf{Asymptotic collapse of orientation tolerance:} As $d\to\infty$, both critical boundaries satisfy $\gamma_c^{\pm}(d)=\pm\frac{1}{d+1}\bigl(1+O(d^{-2})\bigr)$ for $\OO(d)^{(\gamma)}$ and $|\cos\theta_c^{\pm}(d)|=\frac{1}{2}\bigl(1+O(d^{-2})\bigr)$ for $\SU_\theta(d)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $N:=d+1$ and $f(\theta):=U_d(\cos\theta)=\frac{\sin(N\theta)}{\sin\theta}$ on $(0,\pi)$. Differentiating gives $f'(\theta)=0 \iff N\cos(N\theta)\sin\theta = \sin(N\theta)\cos\theta \iff \tan(N\theta)=N\tan\theta$. Using $\sin^2(N\theta)=\frac{\tan^2(N\theta)}{1+\tan^2(N\theta)}=\frac{N^2\sin^2\theta}{\cos^2\theta+N^2\sin^2\theta}$ and dividing by $\sin^2\theta$ yields~\eqref{eq:crit-val} immediately. Since $1-\frac{1}{N^2}>0$ for $N\ge 3$, the denominator lies in $(0,1]$ and equals $1$ iff $\cos\theta^*=0$, i.e., $\theta^*=\pi/2$.
+
+Since $U_d(y/2)$ has $d$ simple roots in $(-2,2)$ separated by $d-1$ alternating local extrema (all satisfying $|U_d(y^*/2)|\ge 1$) and takes values $\pm(d+1)$ at $y=\pm 2$, the shifted polynomial $U_d(y/2)+c$ retains $d$ real roots (counted with multiplicity) if and only if $c$ does not exceed the smallest positive local maximum in magnitude on the negative side nor the largest negative local minimum in magnitude on the positive side. By~\eqref{eq:crit-val}, every local maximum is $\ge +1$ and every local minimum is $\le -1$, proving (b). For even $d=2m$, $U_{2m}(y/2)$ is even and $U_{2m}(0)=(-1)^m$ is attained at the interior critical point $y^*=0$, proving (c). Finally, for large $d$, the interior critical points closest to $\pi/2$ have $\theta^*=\frac{\pi}{2}\pm O(1/N)$, so $\cos^2\theta^*=O(N^{-2})$ in~\eqref{eq:crit-val}, yielding $|U_d(\cos\theta^*)|=1+O(N^{-2})$ and proving (d).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.44\textwidth,
+  height=5.6cm,
+  xlabel={Dimension $d$},
+  ylabel={Orientation bias $\gamma=\E[\det W]$},
+  xmin=2, xmax=18,
+  ymin=-0.34, ymax=0.44,
+  grid=both,
+  grid style={gray!20},
+  legend style={font=\scriptsize, at={(0.98,0.97)}, anchor=north east, draw=gray!50, fill=white, fill opacity=0.95},
+  title style={font=\small\bfseries},
+  title={(a) Phase Window $\OO(d)^{(\gamma)}$},
+]
+\addplot[black!50, dashed, domain=2:18, forget plot] {0};
+\addplot[blue!75!black, thick, mark=*, mark size=1.4pt] coordinates {
+(2,0.33333) (3,0.27217) (4,0.25000) (5,0.17272) (6,0.14286) (7,0.12749) (8,0.11834) (9,0.10126) (10,0.09091) (11,0.08406) (12,0.07924) (13,0.07188) (14,0.06667) (15,0.06280) (16,0.05985) (17,0.05577) (18,0.05263)
+};
+\addlegendentry{Exact $\gamma_c^+(d)$}
+\addplot[red!80!black, thick, mark=square*, mark size=1.3pt] coordinates {
+(3,-0.27217) (4,-0.20000) (5,-0.17272) (6,-0.15894) (7,-0.12749) (8,-0.11111) (9,-0.10126) (10,-0.09478) (11,-0.08406) (12,-0.07692) (13,-0.07188) (14,-0.06816) (15,-0.06280) (16,-0.05882) (17,-0.05577) (18,-0.05336)
+};
+\addlegendentry{Exact $\gamma_c^-(d)$ ($d\ge 3$)}
+\addplot[teal!70!black, thick, densely dashed, domain=2:18, samples=60] {1/(x+1)};
+\addlegendentry{Envelope $\pm 1/(d+1)$}
+\addplot[teal!70!black, thick, densely dashed, domain=2:18, samples=60, forget plot] {-1/(x+1)};
+\node[font=\scriptsize, fill=white, inner sep=1pt, text=black!80] at (axis cs:11.5,0.0) {Real-rooted};
+\node[font=\scriptsize, text=red!70!black] at (axis cs:11.5,-0.24) {Complex roots};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.44\textwidth,
+  height=5.6cm,
+  xlabel={$x\ge 0$ (even polynomials)},
+  ylabel={$P_{K_4,\Gamma}(x)$},
+  xmin=0, xmax=2.55,
+  ymin=-28, ymax=98,
+  grid=both,
+  grid style={gray!20},
+  legend style={font=\scriptsize, at={(0.03,0.97)}, anchor=north west, draw=gray!50, fill=white, fill opacity=0.95},
+  title style={font=\small\bfseries},
+  title={(b) Exact Unweighted $K_4$ ($d=2$)},
+]
+\addplot[black, thick, dashed, domain=0:2.55, forget plot] {0};
+\addplot[blue!75!black, very thick, smooth] coordinates {
+(0.00,6.00) (0.05,5.90) (0.10,5.60) (0.15,5.12) (0.20,4.47) (0.25,3.66) (0.30,2.73) (0.35,1.71) (0.40,0.63) (0.45,-0.48) (0.50,-1.56) (0.55,-2.58) (0.60,-3.50) (0.65,-4.28) (0.70,-4.87) (0.75,-5.25) (0.80,-5.37) (0.85,-5.23) (0.90,-4.79) (0.95,-4.05) (1.00,-3.00) (1.05,-1.65) (1.10,-0.02) (1.15,1.86) (1.20,3.96) (1.25,6.22) (1.30,8.59) (1.35,10.99) (1.40,13.35) (1.45,15.57) (1.50,17.57) (1.55,19.23) (1.60,20.47) (1.65,21.19) (1.70,21.29) (1.75,20.70) (1.80,19.35) (1.85,17.20) (1.90,14.23) (1.95,10.48) (2.00,6.00) (2.05,0.93) (2.10,-4.54) (2.15,-10.15) (2.20,-15.52) (2.25,-20.20) (2.30,-23.59) (2.35,-24.96) (2.40,-23.42) (2.45,-17.92) (2.50,-7.18) (2.55,10.27)
+};
+\addlegendentry{$\OO(2)$: $\mu_{K_4}^2-(4x^2+3)$ (8/8 real)}
+\addplot[red!80!black, thick, smooth] coordinates {
+(0.00,12.00) (0.05,11.92) (0.10,11.68) (0.15,11.30) (0.20,10.79) (0.25,10.16) (0.30,9.45) (0.35,8.69) (0.40,7.91) (0.45,7.14) (0.50,6.44) (0.55,5.84) (0.60,5.38) (0.65,5.10) (0.70,5.05) (0.75,5.25) (0.80,5.75) (0.85,6.55) (0.90,7.69) (0.95,9.17) (1.00,11.00) (1.05,13.17) (1.10,15.66) (1.15,18.44) (1.20,21.48) (1.25,24.72) (1.30,28.11) (1.35,31.57) (1.40,35.03) (1.45,38.39) (1.50,41.57) (1.55,44.45) (1.60,46.95) (1.65,48.97) (1.70,50.41) (1.75,51.20) (1.80,51.27) (1.85,50.58) (1.90,49.11) (1.95,46.90) (2.00,44.00) (2.05,40.55) (2.10,36.74) (2.15,32.83) (2.20,29.20) (2.25,26.30) (2.30,24.73) (2.35,25.22) (2.40,28.66) (2.45,36.10) (2.50,48.82)
+};
+\addlegendentry{$\SU(2)$: $\mu_{K_4}^2+(4x^2+3)\ge 3$ (0/8)}
+\addplot[orange!85!black, thick, densely dashed, smooth] coordinates {
+(0.00,15.00) (0.05,14.93) (0.10,14.72) (0.15,14.39) (0.20,13.95) (0.25,13.41) (0.30,12.81) (0.35,12.18) (0.40,11.55) (0.45,10.95) (0.50,10.44) (0.55,10.05) (0.60,9.82) (0.65,9.79) (0.70,10.01) (0.75,10.50) (0.80,11.31) (0.85,12.44) (0.90,13.93) (0.95,15.78) (1.00,18.00) (1.05,20.58) (1.10,23.50) (1.15,26.73) (1.20,30.24) (1.25,33.97) (1.30,37.87) (1.35,41.86) (1.40,45.87) (1.45,49.80) (1.50,53.57) (1.55,57.06) (1.60,60.19) (1.65,62.86) (1.70,64.97) (1.75,66.45) (1.80,67.23) (1.85,67.27) (1.90,66.55) (1.95,65.11) (2.00,63.00) (2.05,60.36) (2.10,57.38) (2.15,54.32) (2.20,51.56) (2.25,49.55) (2.30,48.89) (2.35,50.31) (2.40,54.70) (2.45,63.11)
+};
+\addlegendentry{$\SO(2)$: $\mu_{K_4}^2+2(4x^2+3)\ge 6$ (0/8)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Critical phase boundaries and non-unicyclic $K_4$ collapse.} \textbf{(a)} Exact real-rootedness window $[\gamma_c^-(d),\gamma_c^+(d)]$ for the orientation-biased orthogonal ensemble $\OO(d)^{(\gamma)}$ ($d=2,\dots,18$; at $d=2$, $\gamma_c^-(2)=-1$), pinched tightly around the exact rational envelope $\pm 1/(d+1)$ (attained at $y=0$ for every even $d$). \textbf{(b)} Exact unweighted $K_4$ gauge matching polynomials ($d=2$): $\OO(2)$ has $8$ simple real roots ($\pm 0.4284, \pm 1.1007, \pm 2.0587, \pm 2.5233$), whereas $\SU(2)$ and $\SO(2)$ lift strictly above the axis by $+2(4x^2+3)$ and $+3(4x^2+3)$, losing all $8$ real roots.}
+\label{fig:phase-k4}
+\end{figure}
+
+\section{Universal Forest Dichotomy and Exact Non-Unicyclic $K_4$ Collapse}\label{sec:dichotomy}
+
+The unicyclic collapse of Theorem~\ref{thm:real-roots} immediately determines which finite graphs enjoy universal real-rootedness across edge weightings, and extends concretely to unweighted non-unicyclic graphs such as $K_4$.
+
+\begin{theorem}[Universal Forest vs.\ Non-Forest Dichotomy and Unweighted $K_4$ Collapse]\label{thm:dichotomy}
+Let $G=(V,E)$ be a finite simple graph.
+\begin{enumerate}
+\item[\textnormal{(a)}] \textbf{Forest universality:} If $G$ is a forest, then for every positive edge weighting $w:E\to(0,\infty)$ and every compact matrix ensemble $\Gamma\subset\U(d)$ ($d\ge 1$),
+\[
+P_{G,\Gamma}(x) = \mu_G(x;w)^d,
+\]
+which is universally real-rooted.
+\item[\textnormal{(b)}] \textbf{Non-forest collapse:} If $G$ contains a cycle, then for every non-reflected classical compact group or coset $\Gamma\in\{\SU(d),\SO(d),\USp(2m)\}$ ($d\ge 2, m\ge 1$) and for $\OO(d)^-$ ($d\ge 3$), there exists a positive edge weighting $w:E\to(0,\infty)$ such that $P_{G,\Gamma}(x;w)$ has non-real roots. (Only $\OO(2)^-$ escapes on unicyclic graphs because $Q_{\OO(2)^-}(y)=y^2-4$ has $2$ real roots.)
+\item[\textnormal{(c)}] \textbf{Exact unweighted non-unicyclic $K_4$ theorem ($d=2$):} On the unweighted complete graph $K_4$ (whose matching polynomial is $\mu_{K_4}(x)=x^4-6x^2+3$), the exact Haar gauge matching polynomials are
+\begin{equation}\label{eq:k4-law}
+P_{K_4,\Gamma}(x) = \mu_{K_4}(x)^2 + \kappa(\Gamma)\,(4x^2 + 3),
+\end{equation}
+where $4x^2+3 = \sum_{C\subset K_4\text{ cycle}}\mu_{K_4\setminus V(C)}(x)^2$ (four triangles with complement $K_1$ giving $4x^2$ plus three $4$-cycles with empty complement giving $3$) and:
+\begin{align*}
+\kappa(\OO(2)) &= -1:\quad P_{K_4,\OO(2)}(x) = x^8-12x^6+42x^4-40x^2+6 \quad (\text{8/8 real roots}),\\
+\kappa(\SU(2)) &= +1:\quad P_{K_4,\SU(2)}(x) = x^8-12x^6+42x^4-32x^2+12 \ge 3 \quad (\text{0/8 real roots}),\\
+\kappa(\SO(2)) &= +2:\quad P_{K_4,\SO(2)}(x) = x^8-12x^6+42x^4-28x^2+15 \ge 6 \quad (\text{0/8 real roots}).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} On a forest $G$, rooting each connected component and propagating a block-diagonal unitary gauge transformation from each root outward conjugates $H_G(U)$ deterministically to $A_G(w)\otimes I_d$ for every $U\in\Gamma^E$. Hence $\det(xI_{dn}-H_G(U))=\det(xI_n-A_G(w))^d=\mu_G(x;w)^d$, which is real-rooted by Heilmann--Lieb~\cite{HeilmannLieb1972}.
+
+\emph{Part (b).} Pick any cycle $C_\ell\subset G$ ($\ell\ge 3$). Set $w_e=1$ for $e\in E(C_\ell)$ and $w_e=\varepsilon>0$ for $e\in E(G)\setminus E(C_\ell)$. As $\varepsilon\to 0^+$, $P_{G,\Gamma}(x;w_\varepsilon)$ converges coefficientwise to $x^{d(|V|-\ell)}\,P_{C_\ell,\Gamma}(x)=x^{d(|V|-\ell)}\,Q_\Gamma(2T_\ell(x/2))$. By Theorem~\ref{thm:real-roots}(a)--(b), for every listed group/coset ($d\ge 2$ for $\SU,\SO,\USp$, $d\ge 3$ for $\OO^-$), $Q_\Gamma(y)$ has a strictly non-real root $y_0\in\C\setminus\R$, hence $Q_\Gamma(2T_\ell(x/2))$ has a strictly non-real root $x_0\in\C\setminus\R$. By Hurwitz's theorem on root continuity of monic polynomials, $P_{G,\Gamma}(x;w_\varepsilon)$ also has non-real roots for all sufficiently small $\varepsilon>0$.
+
+\emph{Part (c).} Fix a spanning star $S$ of $K_4$ centered at vertex $0$ with edges $\{01,02,03\}$. Gauge-fixing the three star edges to $I_2$ leaves three independent Haar-random matrices $(W_1,W_2,W_3)\in\Gamma^3$ on the triangle $\{12,13,23\}$. Each $W_j$ enters $xI_8-H_{K_4}(W)$ linearly (via $W_j$ and $W_j^*$), and in the $8\times 8$ determinant each $2\times 2$ block $W_j$ (or $W_j^*$) appears at most twice in rows and twice in columns, so $\det(xI_8-H_{K_4}(W))$ has total degree at most $4$ in the matrix entries of each $W_j$ individually (indeed, degree $\le 2$ in $W_j$ and $\le 2$ in $W_j^*$, hence total degree $\le 4\le 5$). Therefore, exact Haar expectation over $\Gamma^3$ is preserved identically by any finite \emph{degree-$5$ Haar quadrature} (a $5$-design in the sense of Delsarte--Goethals--Seidel~\cite{DelsarteGoethalsSeidel1977} / Seymour--Zaslavsky~\cite{SeymourZaslavsky1984}):
+\begin{itemize}
+\item For $\SO(2)$, $W_j$ is unitarily diagonalizable to $\mathrm{diag}(z_j,z_j^{-1})$ ($z_j\in S^1$), so $P_{K_4,\SO(2)}(x)$ is the exact $(0,0,0)$ Laurent constant term of $\det(xI_4-A_{K_4}(z))\det(xI_4-A_{K_4}(z^{-1}))$, which evaluates symbolically to $x^8-12x^6+42x^4-28x^2+15=\mu_{K_4}(x)^2+2(4x^2+3)$.
+\item For $\SU(2)$, the $24$-element binary tetrahedral group (Hurwitz units $2T\subset\SU(2)$) is an exact spherical $5$-design on $S^3\cong\SU(2)$, matching all monomial moments $\E[a^p\bar a^q b^r\bar b^s]$ of total degree $p+q+r+s\le 5$ identically (verified symbolically in~\texttt{verify\_lie\_gauge.py}). Exploiting conjugacy invariance of $W_1$ across the $5$ conjugacy classes of $2T$ ($1+1+6+8+8=24$) and computing exact Gaussian-integer determinants in $\Z[i]$ at $x\in\{0,1,2,3,4\}$ certifies $P_{K_4,\SU(2)}(x)=x^8-12x^6+42x^4-32x^2+12=\mu_{K_4}(x)^2+(4x^2+3)$.
+\item For $\OO(2)$, the $12$-element dihedral group $D_6\subset\OO(2)$ is an exact degree-$5$ Haar quadrature on $\OO(2)$ ($6$ rotations by multiples of $\pi/3$ plus $6$ reflections, $5$ conjugacy classes $1+1+2+2+6=12$). Exact symbolic integration over $\Q(\sqrt{3})$ certifies $P_{K_4,\OO(2)}(x)=x^8-12x^6+42x^4-40x^2+6=\mu_{K_4}(x)^2-(4x^2+3)$.
+\end{itemize}
+Exact Sturm root counting certifies $8$ simple real roots for $P_{K_4,\OO(2)}(x)$, while the sum-of-squares identities $P_{K_4,\SU(2)}(x)=\mu_{K_4}(x)^2+4x^2+3\ge 3$ and $P_{K_4,\SO(2)}(x)=\mu_{K_4}(x)^2+8x^2+6\ge 6$ prove strictly zero real roots for $\SU(2)$ and $\SO(2)$.
+\end{proof}
+
+\section{Formal and Exact Computational Verification}\label{sec:verif}
+
+To ensure zero floating-point artifacts and complete reproducibility, all results in this paper were verified through two independent machine-checkable layers, archived in the companion repository \url{https://github.com/lluiseriksson/classical-lie-gauge-matching-chasm}. Table~\ref{tab:scope} separates what is formally proved in Lean~4.36.0 from what is certified by the AST-audited exact symbolic Python/SymPy suite.
+
+\begin{table}[t]
+\centering
+\caption{Exact verification ledger separating standalone Lean~4.36.0 theorems from exact zero-float symbolic computations (zero floats, AST-enforced).}
+\label{tab:scope}
+\small
+\begin{tabular}{@{}p{0.24\textwidth}p{0.35\textwidth}p{0.35\textwidth}@{}}
+\toprule
+\textbf{Result} & \textbf{Lean~4.36.0 Formal Proof (26 theorems, 0 \texttt{sorry})} & \textbf{Zero-Float Symbolic Suite (\nolinkurl{verify_lie_gauge.py})} \\
+\midrule
+Thm~\ref{thm:four-cheb} (Four-Chebyshev SOS \& Resurrection) &
+Universal integer identities for all $m\ge 0, y\in\Z$: $U_r, 2T_r, W_r, V_r$ telescoping steps, 4 SOS identities, $\ge 1/\ge 2$ positivity, $\OO(d)$ component resurrection (\nolinkurl{usp_four_chebyshev_identity} et al.). &
+Exact magnetic cycle reduction ($\ell=3..7$); exact Weyl--Andr\'eief Gram determinants $\det(A^T A)$ for $\U(d)$, $\USp(2m)$, $\SO(2m)$, $\OO(2m)^-$, $\SO(2m+1)$, and $\OO(2m+1)^-$ ($m=1..7$). \\
+\addlinespace[4pt]
+Thm~\ref{thm:real-roots} ($\SU(d)$ Mod-12 Law \& $1/3$ Limit) &
+Strict loss $N_{\R}<d$ ($\forall d\ge 2$), sharp pinching $d-6\le 3N_{\R}\le d+4$ ($\forall d\ge 2$), landmarks $d\le 24$, slope lemma $N\ge 4$ for~\eqref{eq:four-line}. &
+Exact Sturm real-root counts for $Q_{\SU(d)}$ across $d=2..36$ ($0$ mismatches) + exact vanishing at $\pm\sqrt{3}$ iff $d\equiv 8\pmod{12}$. \\
+\addlinespace[4pt]
+Thm~\ref{thm:phase} (Phase Transitions at $y=0$) &
+Exact boundary and central values $U_n(\pm 1), U_{2m}(0)=(-1)^m, U_{2m+1}(0)=0$ for all $n,m\ge 0$. &
+Exact Sturm certification at $c=(-1)^{m+1}$ ($2m$ real roots, double root at $0$) vs.\ $\frac{1001}{1000}(-1)^{m+1}$ ($2m-2$ real roots) for $d\in\{2,4,6,8,10,12\}$. \\
+\addlinespace[4pt]
+Thm~\ref{thm:dichotomy}(c) (Unweighted $K_4$ Collapse) &
+Exact cycle-excess identities and SOS certificates $P_{K_4,\SU(2)}\ge 3$, $P_{K_4,\SO(2)}\ge 6$ (\nolinkurl{k4_exact_cycle_excess}, \nolinkurl{k4_su2_and_so2_strictly_positive_sos}). &
+Exact degree-$5$ moment certification of Hurwitz $2T\subset\SU(2)$ and $D_6\subset\OO(2)$; exact $\Z[i]$, $\Q(\sqrt{3})$, and Laurent $K_4$ expectations + Sturm counts ($8,0,0$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility audit.} The standalone Lean~4.36.0 library (\nolinkurl{lean/ClassicalLieGaugeMatching.lean}, zero external dependencies, compiled with \nolinkurl{-DwarningAsError=true}) passes \nolinkurl{lean/AuditAxioms.lean} depending exclusively on Lean's standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) with zero \texttt{sorry}. The Python verification suite (\nolinkurl{scripts/verify_lie_gauge.py}, tested via \texttt{pytest}) includes an internal AST self-audit rejecting any floating-point literal or \texttt{float()}/\texttt{complex()}/\texttt{.evalf()} call (\nolinkurl{ZERO_FLOAT_AST_CLEAN}). Note that the continuous trigonometric and measure-theoretic steps (Weyl integration, Andr\'eief identity, strict concavity of $h_N$, and Hurwitz root continuity) are proved analytically in Sections~\ref{sec:four-cheb}--\ref{sec:dichotomy}, while their algebraic, combinatorial, positivity, and exact polynomial cores are machine-checked in Lean~4 and exact SymPy arithmetic.
+
+\section{Open Problems for Future Research}\label{sec:open}
+
+\begin{openproblem}[Higher-Genus Cycle-Excess Factorization Law]
+For unweighted $K_4$, Theorem~\ref{thm:dichotomy}(c) exhibits the striking factorization $P_{K_4,\Gamma}(x) = \mu_{K_4}(x)^2 + \kappa(\Gamma)\sum_{C\subset K_4}\mu_{K_4\setminus V(C)}(x)^2$ across $\Gamma\in\{\OO(2),\SU(2),\SO(2)\}$. Does a general graph $G$ admit an explicit decomposition of $P_{G,\Gamma}(x)-\mu_G(x)^d$ in terms of vertex-disjoint cycle-cover matching polynomials with group-universal Weingarten coefficients $\kappa_r(\Gamma)$~\cite{CollinsSniady2006}, and for which non-unicyclic graphs $G$ does $P_{G,\OO(2)^-}(x)$ lose real-rootedness?
+\end{openproblem}
+
+\begin{openproblem}[Exact Critical Bias $\gamma_c^{\pm}(G,\OO(d)^{(\gamma)})$ on Regular Expanders]
+Theorem~\ref{thm:phase} proves that the unicyclic orientation-bias window for $\OO(d)^{(\gamma)}$ shrinks as $\pm\frac{1}{d+1}(1+O(d^{-2}))$. On $k$-regular graphs ($k\ge 3$) such as $K_4$ or the Petersen graph, does the critical bias threshold $\gamma_c(G,d)$ still scale as $\Theta(1/d)$, or does high cycle density accelerate the loss of real-rootedness to $\Theta(d^{-\alpha})$ with $\alpha>1$?
+\end{openproblem}
+
+\begin{openproblem}[Real-Root Fraction of $P_{G,\SU(d)}(x)$ on Arbitrary Graphs]
+On every cycle $C_\ell$, Theorem~\ref{thm:real-roots}(b)--(c) proves that $\lim_{d\to\infty} N_{\R}(P_{C_\ell,\SU(d)})/(d\ell) = 1/3$ identically. For a general connected graph $G$ with first Betti number $\beta_1(G)=|E|-|V|+1\ge 2$, does the asymptotic real-root fraction $\lim_{d\to\infty} N_{\R}(P_{G,\SU(d)})/(d|V|)$ remain strictly positive, or does it collapse to $0$ (as at $d=2$ on $K_4$)?
+\end{openproblem}
+
+\paragraph{AI-assisted research disclosure.} This research was directed and authored by Lluis Eriksson using Google Antigravity as an autonomous mathematical exploration, formalization, and verification tool. Every theorem was independently audited through three layers: self-contained analytic proofs, standalone Lean~4.36.0 machine verification ($26$ theorems, zero \texttt{sorry}, core axioms only), and an AST-audited zero-float symbolic Python/SymPy suite.
+
+\begin{thebibliography}{99}
+
+\bibitem{Andreief1883}
+C.~Andr\'eief, \emph{Note sur une relation entre les int\'egrales d\'efinies des produits des fonctions}, M\'em.\ Soc.\ Sci.\ Phys.\ Nat.\ Bordeaux (3) \textbf{2} (1883), 1--14.
+
+\bibitem{CollinsSniady2006}
+B.~Collins and P.~\'Sniady, \emph{Integration with respect to the Haar measure on unitary, orthogonal and symplectic group}, Comm.\ Math.\ Phys.\ \textbf{264} (2006), no.~3, 773--795.
+
+\bibitem{DelsarteGoethalsSeidel1977}
+P.~Delsarte, J.-M.~Goethals, and J.~J.~Seidel, \emph{Spherical codes and designs}, Geom.\ Dedicata \textbf{6} (1977), no.~3, 363--388.
+
+\bibitem{GodsilGutman1981}
+C.~D.~Godsil and I.~Gutman, \emph{On the matching polynomial of a graph}, in Algebraic Methods in Graph Theory, Vol.~I, II (Szeged, 1978), Colloq.\ Math.\ Soc.\ J\'anos Bolyai \textbf{25}, North-Holland, 1981, pp.~241--249.
+
+\bibitem{HallPuderSawin2018}
+C.~Hall, D.~Puder, and W.~F.~Sawin, \emph{Ramanujan coverings of graphs}, Adv.\ Math.\ \textbf{323} (2018), 367--410.
+
+\bibitem{HeilmannLieb1972}
+O.~J.~Heilmann and E.~H.~Lieb, \emph{Theory of monomer-dimer systems}, Comm.\ Math.\ Phys.\ \textbf{25} (1972), no.~3, 190--232.
+
+\bibitem{MSS2015a}
+A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava, \emph{Interlacing families~I: Bipartite Ramanujan graphs of all degrees}, Ann.\ of Math.\ (2) \textbf{182} (2015), no.~1, 307--325.
+
+\bibitem{MSS2015b}
+A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava, \emph{Interlacing families~IV: Bipartite Ramanujan graphs of all sizes}, SIAM J.\ Comput.\ \textbf{47} (2018), no.~6, 2488--2509 (FOCS 2015).
+
+\bibitem{MasonHandscomb2002}
+J.~C.~Mason and D.~C.~Handscomb, \emph{Chebyshev Polynomials}, Chapman \& Hall/CRC, Boca Raton, FL, 2002.
+
+\bibitem{SeymourZaslavsky1984}
+P.~D.~Seymour and T.~Zaslavsky, \emph{Averaging sets: A generalization of mean values and spherical designs}, Adv.\ Math.\ \textbf{52} (1984), no.~3, 213--240.
+
+\bibitem{Weyl1939}
+H.~Weyl, \emph{The Classical Groups: Their Invariants and Representations}, Princeton University Press, Princeton, NJ, 1939.
+
+\end{thebibliography}
+
+\end{document}

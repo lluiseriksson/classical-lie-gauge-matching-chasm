@@ -1,0 +1,38 @@
+name: Verify Lean 4 and Zero-Float Symbolic Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Verify Lean 4.36.0 formalization and audit axioms
+        run: |
+          lean --version
+          lean -DwarningAsError=true -o lean/ClassicalLieGaugeMatching.olean lean/ClassicalLieGaugeMatching.lean
+          LEAN_PATH=lean lean -DwarningAsError=true lean/AuditAxioms.lean | tee axioms.log
+          ! grep -iE "sorryAx|error" axioms.log
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install sympy pytest
+
+      - name: Run zero-float AST-audited verifier and pytest
+        run: |
+          python scripts/verify_lie_gauge.py
+          pytest -q tests/test_lie_gauge.py
